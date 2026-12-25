@@ -5,6 +5,19 @@ description: 将deep调研结果汇总为markdown报告，覆盖所有字段，�
 allowed-tools: Read, Write, Glob, Bash, AskUserQuestion
 ---
 
+> **⚙️ Hermes 适配说明**（本 skill 源自 Claude Code，工具名需按下表映射）
+>
+> | 原文工具 | Hermes 对应 | 说明 |
+> |---|---|---|
+> | `Task`（启动独立 agent） | `delegate_task` | 并行子代理调研 |
+> | `WebSearch` | `web_search` | 联网搜索 |
+> | `AskUserQuestion` | `clarify` | 向用户提问确认 |
+> | `Read` / `Write` / `Glob` | `read_file` / `write_file` / `search_files` | 文件读写 |
+> | `Bash` | `terminal` | 命令行 |
+>
+> 斜杠命令（如 `/research <topic>`）：在 Hermes 中直接描述意图即可触发本 skill。
+>
+
 # Research Report - 汇总报告
 
 ## 触发方式

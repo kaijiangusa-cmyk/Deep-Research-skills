@@ -5,6 +5,19 @@ description: 读取调研outline，为每个item启动独立agent进行深度调
 allowed-tools: Bash, Read, Write, Glob, WebSearch, Task
 ---
 
+> **⚙️ Hermes 适配说明**（本 skill 源自 Claude Code，工具名需按下表映射）
+>
+> | 原文工具 | Hermes 对应 | 说明 |
+> |---|---|---|
+> | `Task`（启动独立 agent） | `delegate_task` | 并行子代理调研 |
+> | `WebSearch` | `web_search` | 联网搜索 |
+> | `AskUserQuestion` | `clarify` | 向用户提问确认 |
+> | `Read` / `Write` / `Glob` | `read_file` / `write_file` / `search_files` | 文件读写 |
+> | `Bash` | `terminal` | 命令行 |
+>
+> 斜杠命令（如 `/research <topic>`）：在 Hermes 中直接描述意图即可触发本 skill。
+>
+
 # Research Deep - 深度调研
 
 ## 触发方式
@@ -53,7 +66,7 @@ prompt = f"""## 任务
 
 ## 验证
 完成JSON输出后，运行验证脚本确保字段完整覆盖：
-python ~/.claude/skills/research/validate_json.py -f {fields_path} -j {output_path}
+python D:\Hermes\Hermes/skills/deep-research/research/validate_json.py -f {fields_path} -j {output_path}
 验证通过后才算完成任务。
 """
 ```
@@ -79,7 +92,7 @@ description: Microsoft/GitHub开发，首个主流AI编程助手，市场份额�
 
 ## 验证
 完成JSON输出后，运行验证脚本确保字段完整覆盖：
-python ~/.claude/skills/research/validate_json.py -f {project_dir}/fields.yaml -j {project_dir}/results/GitHub_Copilot.json
+python D:\Hermes\Hermes/skills/deep-research/research/validate_json.py -f {project_dir}/fields.yaml -j {project_dir}/results/GitHub_Copilot.json
 验证通过后才算完成任务。
 ```
 

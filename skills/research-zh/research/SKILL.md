@@ -5,6 +5,19 @@ allowed-tools: Read, Write, Glob, WebSearch, Task, AskUserQuestion
 description: 对目标话题进行初步调研，生成调研outline。用于学术调研、benchmark调研、技术选型等场景。
 ---
 
+> **⚙️ Hermes 适配说明**（本 skill 源自 Claude Code，工具名需按下表映射）
+>
+> | 原文工具 | Hermes 对应 | 说明 |
+> |---|---|---|
+> | `Task`（启动独立 agent） | `delegate_task` | 并行子代理调研 |
+> | `WebSearch` | `web_search` | 联网搜索 |
+> | `AskUserQuestion` | `clarify` | 向用户提问确认 |
+> | `Read` / `Write` / `Glob` | `read_file` / `write_file` / `search_files` | 文件读写 |
+> | `Bash` | `terminal` | 命令行 |
+>
+> 斜杠命令（如 `/research <topic>`）：在 Hermes 中直接描述意图即可触发本 skill。
+>
+
 # Research Skill - 初步调研
 
 ## 触发方式
